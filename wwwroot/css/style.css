@@ -1,0 +1,239 @@
+﻿
+/****Global Style****/
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden; /* FIXES SCROLLBAR */
+    font-family: 'Orbitron', sans-serif;
+    color: #0ff;
+    background:url('../assets/images/space.jpg');
+    background: url('../libs/gsap.min.js')
+    opacity: 100;
+    background-size: cover;
+    background-position: center;
+  
+}
+
+/* DOORS */
+.door {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: rgba(0, 255, 255, 0.1);
+    backdrop-filter: blur(100px);
+    border: 1px solid #0ff;
+    transition: transform 1.2s ease-in-out;
+    z-index: 2;
+}
+
+.door.left {
+    left: 0;
+}
+
+.door.right {
+    right: 0;
+}
+
+.door.open.left {
+    transform: translateX(-100%);
+}
+
+.door.open.right {
+    transform: translateX(100%);
+}
+
+/**********oButton Style*********/
+#oButton {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #000000aa;
+    border: 5px solid #0FF;
+    color: #0FF;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 50px;
+    font-weight: bold;
+    line-height: 120px;
+    text-align: center;
+    cursor: pointer;
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+    /* GLOW HOVER EFFECT */
+    #oButton:hover {
+        background: #0FF;
+        color: #000;
+        box-shadow: 0 0 25px #0FF;
+    }
+
+
+/*****************Guage Container style***********8*/
+#gaugeContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    overflow: visible;
+}
+
+
+/* Background ring */
+#gaugeBg {
+    fill: none;
+    stroke: #1A2A33;
+    stroke-width: 7;
+    
+}
+
+/* Active progress ring */
+#gaugeProgress {
+    fill: none;
+    transition: stroke-dashoffset 0.5s ease;
+   
+}
+
+/* Percentage text */
+#gaugeText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #00ff21;
+    font-size: 2rem;
+    font-family: 'Orbitron', sans-serif;
+    pointer-events: none;
+}
+#diagnosticRing {
+    fill: none;
+    stroke: rgba(0, 255, 255, 0.35);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rotateRing 6s linear infinite;
+    stroke-dasharray: 10 10;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 8px cyan);
+    opacity: 1;
+}
+
+@keyframes rotateRing {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.gauge-stable #gaugeProgress {
+    stroke: #00F2FF;
+}
+
+.gauge-warning #gaugeProgress {
+    stroke: #FFD800;
+    filter: drop-shadow(0 0 10px #FFD800);
+}
+
+.gauge-critical #gaugeProgress {
+    stroke: #FF0033;
+    animation: criticalPulse 0.3s infinite alternate;
+}
+
+@keyframes criticalPulse {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.6;
+    }
+}
+
+#statusLabel {
+    color: #7ffeff;
+    font-family: Orbitron, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    opacity: 1;
+    margin-top: 35px;
+}
+
+.ripple {
+    position: absolute; /* now relative to #gaugeContainer */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    border: 6px solid rgba(0, 232, 255, 0.9);
+    box-shadow: 0 0 20px #00E8FF, 0 0 40px #00E8FF;
+    opacity: 1;
+    animation: rippleAnim 2.2s infinite ease-out;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes rippleAnim {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        border-color: rgba(0, 232, 255, 1);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(2.7);
+        opacity: 0;
+        border-color: rgba(0, 232, 255, 0);
+    }
+}
+
+/* Panels */
+.glass-card {
+    position: absolute;
+    opacity: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 280px;
+    height: 280px;
+    background: rgba(0, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(0,255,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 0.8s ease;
+}
+
+/* LEFT PANEL POSITION */
+#leftPanel {
+    left: 150px;
+}
+
+/* RIGHT PANEL POSITION */
+#rightPanel {
+    right: 150px;
+}
+
+/* Canvas full inside card */
+.glass-card canvas {
+    width: 100%;
+    height: 100%;
+}

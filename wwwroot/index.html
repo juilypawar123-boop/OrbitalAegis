@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrbitalAegis</title>
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Sci-fi font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Left sci-fi door -->
+    <div class="door left"></div>
+
+    <!-- Right sci-fi door -->
+    <div class="door right"></div>
+
+    <!-- Center "O" button to open doors -->
+    <div id="oButton">O</div>
+
+    <div id="leftPanel" class="glass-card">
+        <canvas id="earthLeft"></canvas>
+    </div>
+
+    <!-- Your existing gaugeContainer stays in the center -->
+
+    <div id="rightPanel" class="glass-card">
+        <canvas id="earthRight"></canvas>
+    </div>
+
+    <!-- Gauge container (hidden initially) -->
+    <div id="gaugeContainer">
+        <svg id="shieldGauge" width="300" height="300" viewBox="0 0 200 200">
+            <defs>
+                <linearGradient id="progressGradient">
+                    <stop offset="100%" stop-color="#FFA500" /> <!-- Orange -->
+                    <stop offset="100%" stop-color="#FF4500" /> <!-- Red-Orange -->
+                </linearGradient>
+            </defs>
+            <circle id="gaugeBg" cx="100" cy="100" r="85" stroke="#1A2A33" stroke-width="6" fill="none" />
+            <circle id="gaugeProgress"
+                    cx="100" cy="100" r="90"
+                    stroke="url(#progressGradient)"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                    transform="rotate(-90 100 100)"
+                    stroke-dasharray="565"
+                    stroke-dashoffset="565"
+                    filter="drop-shadow(0 0 8px #00E8FF) drop-shadow(0 0 15px #00E8FF)">
+            </circle>
+
+            <circle id="diagnosticRing" cx="100" cy="100" r="105" />
+        </svg>
+        <div id="gaugeText">0%</div>
+        <div id="statusLabel">CALIBRATING...</div>
+        <div class="ripple"></div>
+    </div>
+
+    <!-- GSAP Library -->
+    <script src="../libs/gsap.min.js"></script>
+
+    <!----------This is for 3D Earth Rotation------->
+    <script src="../libs/three.min.js"></script>
+
+    <script>
+        function createEarth(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 1000);
+
+            const renderer = new THREE.WebGLRenderer({
+                canvas,
+                alpha: true,
+                antialias: true
+            });
+            renderer.setSize(260, 260);
+            camera.position.z = 2.2;
+
+            const loader = new THREE.TextureLoader();
+
+            const earthTexture = loader.load("../assets/images/normalmap.jpg");
+            const normalMap = loader.load("../assets/images/normalmap.jpg");
+            const specularMap = loader.load("../assets/images/specularmap.jpg");
+
+            const geometry = new THREE.SphereGeometry(1, 64, 64);
+            const material = new THREE.MeshStandardMaterial({
+                map: earthTexture,
+                normalMap: normalMap,
+                emissive: new THREE.Color(0x222222),
+                emissiveIntensity: 0.5
+            });
+
+            const earth = new THREE.Mesh(geometry, material);
+            scene.add(earth);
+
+            const light = new THREE.PointLight(0xffffff, 1.2);
+            light.position.set(3, 3, 3);
+            scene.add(light);
+
+            const baseLocations = [
+                { lat: 51.1657, lon: 10.4515 },  // Germany
+                { lat: 37.7749, lon: -122.4194 }, // San Francisco
+                { lat: -33.8688, lon: 151.2093 }, // Sydney
+                { lat: 28.6139, lon: 77.2090 }, // Delhi
+                { lat: 35.6895, lon: 139.6917 } // Tokyo
+            ];
+
+            function addBaseMarkers() {
+                const markerGeometry = new THREE.SphereGeometry(0.05, 16, 16);
+                const markerMaterial = new THREE.MeshBasicMaterial({
+                    color: 0xFF5500,
+                    emissive: 0xFF5500
+                });
+
+                baseLocations.forEach(base => {
+                    const marker = new THREE.Mesh(markerGeometry, markerMaterial);
+                    const radius = 1.02;
+
+                    const phi = (90 - base.lat) * (Math.PI / 180);
+                    const theta = (base.lon + 180) * (Math.PI / 180);
+
+                    marker.position.x = radius * Math.sin(phi) * Math.cos(theta);
+                    marker.position.y = radius * Math.cos(phi);
+                    marker.position.z = radius * Math.sin(phi) * Math.sin(theta);
+
+                    earth.add(marker);
+
+                    // PULSE EFFECT
+                    const pulse = { s: 1 };
+                    gsap.to(pulse, {
+                        s: 1.6,
+                        duration: 1.5,
+                        repeat: -1,
+                        yoyo: true,
+                        ease: "power1.inOut",
+                        onUpdate: () => marker.scale.set(pulse.s, pulse.s, pulse.s)
+                    });
+                });
+            }
+
+            addBaseMarkers(); // CALL HERE
+
+            function animate() {
+                requestAnimationFrame(animate);
+                earth.rotation.y += 0.0028;
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        }
+
+
+        createEarth("earthLeft");
+        createEarth("earthRight");
+    </script>
+
+    <!-- Your JavaScript file -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
