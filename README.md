@@ -6,6 +6,7 @@ OrbitalAegis is a sci-fi inspired interactive web application that simulates a s
 
 Live Demo: [ https://orbital-aegis.vercel.app/ ]
 
+
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 **Features**
@@ -18,7 +19,7 @@ Live Demo: [ https://orbital-aegis.vercel.app/ ]
 
 - Real-time random fluctuations to simulate live system readings.
 
-= Visual alerts for stable, warning, and critical levels.
+- Visual alerts for stable, warning, and critical levels.
 
 **3D Earth Panels**:
 
@@ -31,6 +32,7 @@ Live Demo: [ https://orbital-aegis.vercel.app/ ]
 - Responsive, futuristic design with glowing elements, gradient strokes, and ripple effects.
 
 - Smooth animations powered by GSAP.
+  
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -44,6 +46,7 @@ Live Demo: [ https://orbital-aegis.vercel.app/ ]
 
 **Version Control & Deployment**: Git, GitHub, Vercel
 
+
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 **Full Stack Software Developer** 
@@ -51,4 +54,6 @@ Live Demo: [ https://orbital-aegis.vercel.app/ ]
 - Juily Pawar
 
 - juilypawar123@gmail.com
+
+  
 
